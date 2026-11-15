@@ -8,12 +8,12 @@
 *This section is automatically updated at the end of every prompt/task.*
 
 - **Project Name**: Nihongo Journey (にほんご Journey)
-- **Last Active Session**: 2026-11-14 14:14
+- **Last Active Session**: 2026-11-15 17:35
 - **Language Preference**: `EN` (English) *(Configurable via `npm run settings` or `settings.json`)*
 - **Current Execution Strategy**: `FRONTEND_FIRST` (Configured in `settings.json` & `project.config.md`)
 - **Active Task**: `TASK-009` (Backend Data Models & Mongoose Schemas)
-- **Completed Tasks**: `TASK-001` through `TASK-008` (66.7% Overall Completion; TASK-007 closed with real-device recording playback deferred at developer direction)
-- **Overall System Health**: `HEALTHY` (Latest root backend/frontend build and TASK-008 browser acceptance checks passed)
+- **Completed Tasks**: `TASK-001` through `TASK-008`, `TASK-013` through `TASK-019` (15/19 tasks; TASK-007 closed with real-device recording playback deferred at developer direction)
+- **Overall System Health**: `BUILD_HEALTHY` (`audit:n5`–`audit:n1` 0 errors/0 warnings, backend & frontend `tsc --noEmit`, `next build` 22 routes with compiled Tailwind CSS, and N5–N1 browser QA passed)
 - **Anti-Regression Engine**: `ACTIVE` (Phase 5 Client Modification Protocol enabled)
 - **Single Update Dropzone**: `inputs/client_docs/updates.md` (Active)
 - **Backend Service (Port 5000)**:
@@ -28,17 +28,17 @@
   - Implemented Views:
     - `/` (Landing Page with Torii Hero & Trilingual Demo)
     - `/onboarding` (3-Step Setup Wizard for Language, Targets & Level)
-    - `/roadmap` (Visual 25-Lesson Pathway across 4 Phases + Kana Prerequisites)
+    - `/roadmap` (N5 lesson pathway plus visible N5–N1 availability cards)
     - `/dashboard` (Personalized Greeting, Streak Flame, Stats Grid, Continue Card, Daily Checklist, Weekly Activity Chart)
     - `/hiragana` (Full Hiragana Mastery Center: 46+25+33 chars, Charts, Writing Canvas, Look-alike Pairs, 10/20-Q Quiz)
     - `/katakana` (Full Katakana Mastery Center: 46+25+33 chars, Charts, Writing Canvas, Look-alike Pairs, 10/20-Q Quiz)
     - `/learn` (Lesson index with grouped 25-lesson curriculum cards)
     - `/lessons/[id]` (12-section master lesson player + bilingual exercises)
-    - `/vocabulary` (Searchable N5 vocabulary library with categories and saved words)
-    - `/kanji` (N5 starter kanji grid, stroke filter, detail and mastery tracking)
+    - `/vocabulary` (Searchable N5 vocabulary library with categories and saved words; about 156 entries)
+    - `/kanji` (N5 kanji grid, stroke filter, detail and mastery tracking; about 103 entries)
     - `/flashcards` (Local SRS review queue with Again/Hard/Good/Easy scheduling)
     - `/grammar`, `/reading`, `/listening`, `/speaking` (Initial N5 skill labs; native audio and real-device microphone playback remain deferred)
-    - `/jlpt` (12-question original timed N5 practice set with answer review and per-section benchmarks)
+    - `/jlpt` (12-question original timed N5 practice set; not an official score prediction)
     - `/schedule` (Editable local study routine, daily target, and reminder preference)
     - `/progress` (Charts derived from stored study activity, lesson progress, SRS reviews, kanji mastery, and quiz attempts)
     - `/settings` (Language, romaji, audio speed, JSON backup/import, and reset confirmation)
@@ -46,16 +46,16 @@
     - `frontend/src/content/levels/n5/curriculum.ts` (N5 25-lesson curriculum metadata)
     - `frontend/src/content/shared/kana.ts` (Shared Hiragana + Katakana foundation)
     - `frontend/src/content/levels/n5/lessons.ts` (Detailed lesson-level content and exercise library)
-    - `frontend/src/content/levels/n5/vocabulary.ts` (N5 starter vocabulary with bilingual meanings and examples)
-    - `frontend/src/content/levels/n5/kanji.ts` (26 N5 starter kanji with readings, stroke steps, and compounds)
-    - `frontend/src/content/levels/n5/skills.ts` (Initial N5 grammar, reading, listening, and speaking content)
+    - `frontend/src/content/levels/n5/vocabulary.ts` (N5 vocabulary with bilingual meanings and examples)
+    - `frontend/src/content/levels/n5/kanji.ts` (N5 kanji with readings, stroke steps, and compounds)
+    - `frontend/src/content/levels/n5/skills.ts` (N5 grammar, reading, listening, and speaking content; reading/listening breadth remains small)
     - `frontend/src/content/levels/n5/exam.ts` (Original N5 practice questions and exam duration)
     - `frontend/src/content/shared/types.ts` and `registry.ts` (Shared content contracts and ordered N5–N1 metadata)
     - `frontend/src/lib/study.ts` (SRS schedule, due queue, and stored-data validation)
   - Kana Components: `KanaGrid`, `KanaDetailModal`, `WritingCanvas`, `KanaSimilarPairs`, `KanaQuiz`
   - Lesson Components: `MultipleChoiceExercise`, `FillBlanksExercise`, `SentenceOrderExercise`
   - Kanji Components: `KanjiDetailModal`
-  - Build Status: Latest root `npm run build` passed (backend and frontend; all frontend routes generated)
+  - Build Status: Final root `npm run build` passed (backend and frontend); 21 frontend routes generated
 - **Recently Touched Files**:
   - `frontend/src/content/shared/kana.ts` (Shared kana dataset)
   - `frontend/src/lib/storage.ts` (Added `KANA_MASTERY` key + `KanaMasteryData` interface)
@@ -100,6 +100,13 @@
   - `frontend/src/lib/storage.ts` (Audio-speed preference and transactional JSON import support)
   - `frontend/src/context/AppContext.tsx` (Persist and apply shared audio speed)
   - `planning/tasks/TASK-008.md`
+  - `planning/tasks/TASK-013.md` through `planning/tasks/TASK-019.md` (new frontend-first N5–N1 sequence)
+  - `frontend/src/lib/storage.ts` and `frontend/src/context/AppContext.tsx` (typed current/target levels and legacy profile fallback)
+  - `frontend/src/content/shared/registry.ts` (level selection gating)
+  - `frontend/src/components/layout/Header.tsx` and `frontend/src/components/layout/Sidebar.tsx` (current-level selection)
+  - `frontend/src/app/onboarding/page.tsx`, `frontend/src/app/roadmap/page.tsx`, and `frontend/src/app/dashboard/page.tsx`
+  - `frontend/src/app/page.tsx`, `frontend/src/app/layout.tsx`, and `frontend/src/components/shared/Footer.tsx` (N5–N1 status-aware messaging)
+  - `planning/task.md`, `planning/LEARNING_JOURNEY_PLAN.md`, `planning/open-questions.md`, `planning/updateplanning.md`, `PROJECT_STATUS.md`, and `project.config.md`
   - `planning/task.md`
   - `PROJECT_STATUS.md`
   - `planning/updateplanning.md`
@@ -109,8 +116,8 @@
 
 ## 2. ⚡ Cumulative Rolling Summary (<150 words)
 - **Architecture**: Pure MERN (MongoDB + Express + TypeScript + Next.js 14 App Router + Tailwind CSS). Zero Docker, zero microservice complexity.
-- **Workflow State**: `FRONTEND_FIRST` strategy; `TASK-001` through `TASK-008` are complete (66.7%). `TASK-009` is ready to start.
-- **Current Deliverables**: Japanese design system, onboarding, roadmap, dashboard, Kana practice, lesson center/player, searchable vocabulary, N5 starter kanji and SRS, initial N5 skill labs, original timed practice, study planning, progress analytics, and local data settings. N5 content remains incomplete; N4–N1 are metadata-only and planned.
+- **Workflow State**: `FRONTEND_FIRST` strategy; `TASK-001` through `TASK-008`, `TASK-013` through `TASK-019` are complete (15/19). `TASK-009` (Backend Data Models & Mongoose Schemas) is now `READY`.
+- **Current Deliverables**: N5–N1 all `available` and verified end-to-end (`audit:n5`–`audit:n1`, compiled Tailwind CSS via `frontend/postcss.config.mjs`, dynamic sidebar labels, N5–N1 route/progress isolation, and 375px mobile layout).
 
 ---
 
@@ -127,6 +134,17 @@
 | 11 | 12:58 | Approve the next frontend work sequence (“do it”). | - Continued TASK-007 verification. Confirmed the speaking page displays an actionable message for a simulated microphone-permission denial without requesting device access.<br>- Clarified that real microphone capture and native audio remain outstanding; expanded Q-003 to request an approved source for original/licensed pronunciation recordings. | No code changed; prior root build remains clean. Actual recording remains unverified. | Await the audio-source choice before claiming the native-audio deliverable complete; meanwhile continue safe N5 content and frontend work. |
 | 12 | 13:26 | Continue TASK-007 and address remaining speaking-lab issues. | - Found that the browser could record `audio/webm;codecs=opus` but reported no playback support for that MIME type. Updated recording format selection to require both recorder support and browser playback support, preferring compatible formats.<br>- Ran a synthetic-stream recorder smoke test: a blob and self-rating UI were produced, but the browser test environment could not decode the recording; no real microphone was accessed.<br>- Updated TASK-007 and Q-003 to document demo speech and the deferred native-audio source. | Root `npm run build` passed for backend and frontend; `git diff --check` passed. Recording playback remains open in the smoke-test browser. | Continue TASK-007 verification; resolve Q-003 before adding native recordings, then proceed to TASK-008. |
 | 13 | 13:42 | Close TASK-007 and start TASK-008. | - Closed TASK-007 at the developer's direction, explicitly retaining real-device recording playback as a deferred follow-up.<br>- Set TASK-008 active and began its exam, planner, analytics, and settings work from its isolated task spec. | No code changed yet; prior root build passed. | Implement TASK-008 using existing local-storage and preference patterns; verify with targeted build and interaction checks. |
+
+
+
+
+
+
+
+
+
+
+
 
 
 ### 🔹 Session 2026-11-13 (Phase 1 & Phase 2 Frontend-First Execution)
