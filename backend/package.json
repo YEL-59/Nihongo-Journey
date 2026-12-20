@@ -4,9 +4,9 @@
   "description": "Backend template for MERN stack",
   "main": "dist/server.js",
   "scripts": {
-    "start:dev": "ts-node-dev --respawn --transpile-only src/server.ts",
-    "start:prod": "node ./dist/server.js",
-    "build": "tsc",
+    "start:dev": "node init && ts-node-dev --respawn --transpile-only src/server.ts",
+    "start:prod": "node init && node ./dist/server.js",
+    "build": "node init && tsc",
     "lint": "eslint src --ext .ts",
     "prettier": "prettier --write \"src/**/*.ts\""
   },
@@ -18,7 +18,7 @@
     "cors": "^2.8.5",
     "dotenv": "^16.4.7",
     "express": "^4.21.2",
-    "mongoose": "^8.10.0"
+    "mongoose": "^9.13.6"
   },
   "devDependencies": {
     "@eslint/js": "^9.20.0",
